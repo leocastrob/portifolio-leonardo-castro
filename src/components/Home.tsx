@@ -34,7 +34,7 @@ const Home = () => {
                 <img src={fotoPerfil} alt="Leonardo Castro" className="h-full w-full object-cover" />
               </div>
               <div
-                className="absolute -inset-1.5 rounded-full border border-signal/30"
+                className="absolute -inset-1.5 animate-ring-pulse rounded-full border border-signal/30"
                 aria-hidden="true"
               />
             </div>
@@ -57,7 +57,7 @@ const Home = () => {
             <div className="mt-10 flex flex-col gap-4 sm:flex-row">
               <Button onClick={() => scrollTo('projetos')}>
                 Ver projetos
-                <ArrowDown className="h-4 w-4" />
+                <ArrowDown className="h-4 w-4 transition-transform duration-200 group-hover:translate-y-0.5" />
               </Button>
               <Button variant="secondary" onClick={() => scrollTo('contato')}>
                 Falar comigo

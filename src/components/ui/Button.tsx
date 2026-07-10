@@ -6,12 +6,12 @@ interface BaseProps {
 }
 
 const variantClasses = {
-  primary: 'bg-signal text-ink hover:bg-signal-strong',
+  primary: 'bg-signal text-ink hover:bg-signal-strong hover:shadow-lg hover:shadow-signal/20',
   secondary: 'border border-ink-line text-paper hover:border-signal hover:text-signal-strong',
 };
 
 const baseClasses =
-  'inline-flex items-center gap-2 rounded-sm px-5 py-2.5 font-body font-medium text-sm transition-all duration-150 active:scale-95';
+  'group inline-flex items-center gap-2 rounded-sm px-5 py-2.5 font-body font-medium text-sm transition-all duration-150 active:scale-95';
 
 type ButtonAsButton = BaseProps &
   ButtonHTMLAttributes<HTMLButtonElement> & { as?: 'button' };

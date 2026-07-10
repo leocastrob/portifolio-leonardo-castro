@@ -27,6 +27,15 @@ export default {
         body: ['"IBM Plex Sans"', 'system-ui', 'sans-serif'],
         mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
       },
+      keyframes: {
+        'ring-pulse': {
+          '0%, 100%': { opacity: '0.5', transform: 'scale(1)' },
+          '50%': { opacity: '1', transform: 'scale(1.04)' },
+        },
+      },
+      animation: {
+        'ring-pulse': 'ring-pulse 3.5s ease-in-out infinite',
+      },
     },
   },
   plugins: [],

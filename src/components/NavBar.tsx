@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
+import { useScrolled } from '../hooks/useScrolled';
 
 const menuItems = [
   { href: '#home', label: 'Início' },
@@ -10,9 +11,16 @@ const menuItems = [
 
 const NavBar = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const scrolled = useScrolled();
 
   return (
-    <nav className="fixed z-50 w-full border-b border-ink-line bg-ink/90 backdrop-blur-sm">
+    <nav
+      className={`fixed z-50 w-full backdrop-blur-sm transition-[background-color,box-shadow,border-color] duration-300 ${
+        scrolled
+          ? 'border-b border-ink-line bg-ink/95 shadow-lg shadow-black/20'
+          : 'border-b border-transparent bg-ink/40'
+      }`}
+    >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 items-center justify-between">
           <span className="font-display text-lg font-bold text-paper">
