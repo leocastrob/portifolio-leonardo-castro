@@ -1,73 +1,106 @@
-import React from 'react';
 import { Download, ArrowDown } from 'lucide-react';
 import fotoPerfil from '../midias/foto-perfil.jpeg';
-import curriculoPdf from '../midias/CurriculoLeonardoCastro.pdf'
+import curriculoPdf from '../midias/CurriculoLeonardoCastro.pdf';
+import Button from './ui/Button';
+import Panel from './ui/Panel';
+import Reveal from './ui/Reveal';
+import { coreStack } from '../data/skills';
 
 const Home = () => {
   const handleDownloadCV = () => {
-   
-    const cvUrl = curriculoPdf;
-    window.open(cvUrl, '_blank');
+    window.open(curriculoPdf, '_blank');
   };
 
-  const scrollToProjects = () => {
-    document.getElementById('projetos')?.scrollIntoView({ behavior: 'smooth' });
+  const scrollTo = (id: string) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
-    <div className="relative min-h-screen flex items-center justify-center">
-      <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-r from-blue-500/10 to-teal-500/10 animate-pulse" />
-        <div className="absolute top-0 left-0 right-0 h-1/2 bg-gradient-to-b from-gray-900 to-transparent" />
-        <div className="absolute bottom-0 left-0 right-0 h-1/2 bg-gradient-to-t from-gray-900 to-transparent" />
-      </div>
+    <div className="relative flex min-h-screen items-center justify-center overflow-hidden">
+      <div
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            'radial-gradient(ellipse 80% 60% at 50% 0%, rgba(233,138,59,0.08), transparent 70%)',
+        }}
+        aria-hidden="true"
+      />
 
-      <div className="relative z-10 text-center px-4 sm:px-6 lg:px-8">
+      <div className="relative z-10 px-4 py-32 text-center sm:px-6 lg:px-8">
         <div className="flex flex-col items-center">
-          <div className="mb-8 relative">
-            <div className="w-48 h-48 rounded-full overflow-hidden border-4 border-white/10 relative z-10">
-              <img
-                src= {fotoPerfil}
-                alt="Leonardo Castro"
-                className="w-full h-full object-cover"
+          <Reveal eager>
+            <div className="relative mb-8">
+              <div className="relative z-10 h-32 w-32 overflow-hidden rounded-full border-2 border-ink-line">
+                <img src={fotoPerfil} alt="Leonardo Castro" className="h-full w-full object-cover" />
+              </div>
+              <div
+                className="absolute -inset-1.5 rounded-full border border-signal/30"
+                aria-hidden="true"
               />
             </div>
-            <div className="absolute inset-0 rounded-full border-4 border-blue-500/30 animate-pulse" />
-            <div className="absolute -inset-2 rounded-full border-4 border-teal-400/20" />
-          </div>
+          </Reveal>
 
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold mb-6">
-            <span className="block">Olá, sou</span>
-            <span className="block mt-2 bg-gradient-to-r from-blue-500 to-teal-400 bg-clip-text text-transparent">
-              Leonardo Castro
-            </span>
-          </h1>
-          <p className="text-xl sm:text-2xl text-gray-300 mb-12 max-w-3xl mx-auto">
-            Desenvolvedor Front-End apaixonado por soluções digitais
-          </p>
+          <Reveal eager delay={100}>
+            <h1 className="font-display text-4xl font-bold leading-tight text-paper sm:text-5xl md:text-6xl">
+              Fullstack. Do banco à interface.
+            </h1>
+          </Reveal>
 
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <button
-              onClick={scrollToProjects}
-              className="group inline-flex items-center px-6 py-3 rounded-full bg-gradient-to-r from-blue-500 to-teal-400 text-white font-semibold transition-all hover:scale-105"
-            >
-              Veja meus projetos
-              <ArrowDown className="ml-2 group-hover:translate-y-1 transition-transform" />
-            </button>
-            
+          <Reveal eager delay={200}>
+            <p className="mx-auto mt-6 max-w-2xl text-lg text-paper-muted sm:text-xl">
+              {coreStack.join(' · ')} — arquitetura de sistemas, integração de API e lógica de
+              negócio complexa.
+            </p>
+          </Reveal>
+
+          <Reveal eager delay={300}>
+            <div className="mt-10 flex flex-col gap-4 sm:flex-row">
+              <Button onClick={() => scrollTo('projetos')}>
+                Ver projetos
+                <ArrowDown className="h-4 w-4" />
+              </Button>
+              <Button variant="secondary" onClick={() => scrollTo('contato')}>
+                Falar comigo
+              </Button>
+            </div>
+          </Reveal>
+
+          <Reveal eager delay={400}>
             <button
               onClick={handleDownloadCV}
-              className="group inline-flex items-center px-6 py-3 rounded-full bg-white/10 text-white font-semibold backdrop-blur-sm transition-all hover:bg-white/20"
+              className="mt-6 inline-flex items-center gap-2 font-body text-sm text-paper-muted transition-colors hover:text-signal"
             >
-              Baixar Currículo
-              <Download className="ml-2 group-hover:translate-y-1 transition-transform" />
+              <Download className="h-4 w-4" />
+              Baixar currículo
             </button>
-          </div>
-        </div>
-      </div>
+          </Reveal>
 
-      <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
-        <ArrowDown className="text-white/50" />
+          <Reveal eager delay={500}>
+            <Panel className="mt-16 w-full max-w-sm p-5 text-left font-mono text-sm">
+              <div className="mb-3 text-paper-muted">// sobre-mim.ts</div>
+              <div className="leading-relaxed">
+                <span className="text-port">interface</span>{' '}
+                <span className="text-signal">Desenvolvedor</span> {'{'}
+                <div className="pl-4">
+                  stack:{' '}
+                  <span className="text-port-strong">
+                    [{coreStack.map((tech) => `'${tech}'`).join(', ')}]
+                  </span>
+                </div>
+                <div className="pl-4">
+                  foco:{' '}
+                  <span className="text-port-strong">
+                    'arquitetura' | 'integração' | 'refatoração'
+                  </span>
+                </div>
+                <div className="pl-4">
+                  produção: <span className="text-signal-strong">true</span>
+                </div>
+                {'}'}
+              </div>
+            </Panel>
+          </Reveal>
+        </div>
       </div>
     </div>
   );

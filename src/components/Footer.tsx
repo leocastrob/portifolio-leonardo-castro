@@ -1,17 +1,17 @@
-import React from 'react';
 import { Github, Linkedin, Mail } from 'lucide-react';
+import { CONTACT_EMAIL } from '../data/contact';
 
 const Footer = () => {
   return (
-    <footer className="bg-gray-900 py-8">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <footer className="border-t border-ink-line bg-ink py-8">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col items-center justify-center space-y-4">
           <div className="flex space-x-6">
             <a
               href="https://github.com/leocastrob"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-gray-400 hover:text-white transition-colors"
+              className="text-paper-muted transition-colors hover:text-paper"
             >
               <Github size={24} />
             </a>
@@ -19,19 +19,19 @@ const Footer = () => {
               href="https://www.linkedin.com/in/leonardo-b-castro/"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-gray-400 hover:text-white transition-colors"
+              className="text-paper-muted transition-colors hover:text-paper"
             >
               <Linkedin size={24} />
             </a>
             <a
-              href="mailto:leonardobarbosadecastro@gmail.com"
-              className="text-gray-400 hover:text-white transition-colors"
+              href={`mailto:${CONTACT_EMAIL}`}
+              className="text-paper-muted transition-colors hover:text-paper"
             >
               <Mail size={24} />
             </a>
           </div>
-          <p className="text-gray-400 text-sm">
-            © {new Date().getFullYear()} Leonardo Castro. Todos os direitos reservados.
+          <p className="font-mono text-xs text-paper-muted">
+            © {new Date().getFullYear()} Leonardo Castro
           </p>
         </div>
       </div>

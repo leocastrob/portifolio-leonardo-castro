@@ -1,11 +1,17 @@
 import React, { useState } from 'react';
 import { Mail, MessageSquare, Send, User } from 'lucide-react';
+import SectionEyebrow from './ui/SectionEyebrow';
+import Button from './ui/Button';
+import Panel from './ui/Panel';
+import FormField from './ui/FormField';
+import Reveal from './ui/Reveal';
+import { CONTACT_EMAIL } from '../data/contact';
 
 const Contact = () => {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
-    message: ''
+    message: '',
   });
 
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
@@ -14,15 +20,19 @@ const Contact = () => {
     e.preventDefault();
     setStatus('loading');
 
-    const formspreeEndpoint = 'https://formspree.io/f/xeoalnpk'; 
+    const formId = import.meta.env.VITE_FORMSPREE_ID;
+    if (!formId) {
+      setStatus('error');
+      return;
+    }
 
     try {
-      const response = await fetch(formspreeEndpoint, {
+      const response = await fetch(`https://formspree.io/f/${formId}`, {
         method: 'POST',
         headers: {
-          'Content-Type': 'application/json'
+          'Content-Type': 'application/json',
         },
-        body: JSON.stringify(formData)
+        body: JSON.stringify(formData),
       });
 
       if (response.ok) {
@@ -31,119 +41,102 @@ const Contact = () => {
       } else {
         setStatus('error');
       }
-    } catch (error) {
+    } catch {
       setStatus('error');
     }
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
-    setFormData(prev => ({
+    setFormData((prev) => ({
       ...prev,
-      [name]: value
+      [name]: value,
     }));
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-      <div className="text-center mb-16">
-        <h2 className="text-3xl sm:text-4xl font-bold mb-4">Contato</h2>
-        <div className="w-20 h-1 bg-gradient-to-r from-blue-500 to-teal-400 mx-auto"></div>
-      </div>
+    <div>
+      <Reveal>
+        <SectionEyebrow index="04" label="Contato" />
+      </Reveal>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-        <div className="bg-white/5 backdrop-blur-sm rounded-2xl p-8">
-          <form onSubmit={handleSubmit} className="space-y-6">
-            <div>
-              <label htmlFor="name" className="block text-sm font-medium text-gray-300 mb-2">
-                Nome
-              </label>
-              <div className="relative">
-                <User className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
-                <input
-                  type="text"
-                  id="name"
-                  name="name"
-                  value={formData.name}
-                  onChange={handleChange}
-                  className="block w-full pl-12 pr-4 py-3 bg-white/10 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-gray-100 placeholder-gray-400"
-                  placeholder="Seu nome"
-                  required
-                />
-              </div>
-            </div>
+      <div className="grid gap-10 lg:grid-cols-2">
+        <Reveal>
+        <Panel className="p-6 sm:p-8">
+          <form onSubmit={handleSubmit} className="space-y-5">
+            <FormField
+              id="name"
+              name="name"
+              label="Nome"
+              icon={<User className="h-5 w-5" />}
+              value={formData.name}
+              onChange={handleChange}
+              placeholder="Seu nome"
+              required
+            />
 
-            <div>
-              <label htmlFor="email" className="block text-sm font-medium text-gray-300 mb-2">
-                Email
-              </label>
-              <div className="relative">
-                <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
-                <input
-                  type="email"
-                  id="email"
-                  name="email"
-                  value={formData.email}
-                  onChange={handleChange}
-                  className="block w-full pl-12 pr-4 py-3 bg-white/10 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-gray-100 placeholder-gray-400"
-                  placeholder="seu@email.com"
-                  required
-                />
-              </div>
-            </div>
+            <FormField
+              id="email"
+              name="email"
+              type="email"
+              label="Email"
+              icon={<Mail className="h-5 w-5" />}
+              value={formData.email}
+              onChange={handleChange}
+              placeholder="seu@email.com"
+              required
+            />
 
-            <div>
-              <label htmlFor="message" className="block text-sm font-medium text-gray-300 mb-2">
-                Mensagem
-              </label>
-              <div className="relative">
-                <MessageSquare className="absolute left-3 top-3 w-5 h-5 text-gray-400" />
-                <textarea
-                  id="message"
-                  name="message"
-                  value={formData.message}
-                  onChange={handleChange}
-                  rows={4}
-                  className="block w-full pl-12 pr-4 py-3 bg-white/10 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-gray-100 placeholder-gray-400"
-                  placeholder="Sua mensagem"
-                  required
-                ></textarea>
-              </div>
-            </div>
+            <FormField
+              as="textarea"
+              id="message"
+              name="message"
+              label="Mensagem"
+              icon={<MessageSquare className="h-5 w-5" />}
+              value={formData.message}
+              onChange={handleChange}
+              rows={4}
+              placeholder="Sua mensagem"
+              required
+            />
 
-            <button
-              type="submit"
-              className="w-full flex items-center justify-center gap-2 px-6 py-3 bg-gradient-to-r from-blue-500 to-teal-400 text-white font-semibold rounded-lg hover:opacity-90 transition-opacity"
-              disabled={status === 'loading'}
-            >
-              {status === 'loading' ? 'Enviando...' : <><Send className="w-5 h-5" /> Enviar Mensagem</>}
-            </button>
+            <Button type="submit" disabled={status === 'loading'} className="w-full justify-center">
+              {status === 'loading' ? (
+                'Enviando...'
+              ) : (
+                <>
+                  <Send className="h-5 w-5" /> Enviar mensagem
+                </>
+              )}
+            </Button>
 
-            {status === 'success' && <p className="text-green-400 text-center mt-2">Mensagem enviada com sucesso!</p>}
-            {status === 'error' && <p className="text-red-400 text-center mt-2">Ocorreu um erro, tente novamente.</p>}
+            {status === 'success' && (
+              <p className="text-center text-port-strong">Mensagem enviada com sucesso!</p>
+            )}
+            {status === 'error' && (
+              <p className="text-center text-red-400">Ocorreu um erro, tente novamente.</p>
+            )}
           </form>
-        </div>
+        </Panel>
+        </Reveal>
 
-        <div className="space-y-8">
-          <div className="bg-white/5 backdrop-blur-sm rounded-2xl p-8">
-            <h3 className="text-xl font-semibold mb-4 bg-gradient-to-r from-blue-500 to-teal-400 bg-clip-text text-transparent">
-              Informações de Contato
-            </h3>
-            <div className="space-y-4">
-              <p className="text-gray-300">
-                Estou disponível para oportunidades de estágio e projetos interessantes. 
-                Entre em contato comigo através do formulário ou das redes sociais.
-              </p>
-              <div className="flex items-center gap-2 text-gray-300">
-                <Mail className="w-5 h-5 text-teal-400" />
-                <a href="leonardobarbosadecastro@gmail.com" className="hover:text-white transition-colors">
-                  leonardobarbosadecastro@gmail.com
-                </a>
-              </div>
+        <Reveal delay={80}>
+        <Panel className="p-6 sm:p-8">
+          <h3 className="font-display text-xl font-bold text-paper">Informações de contato</h3>
+          <div className="mt-4 space-y-4">
+            <p className="text-paper-muted">
+              Estou disponível para oportunidades como desenvolvedor fullstack e para conversar
+              sobre arquitetura, integração de sistemas ou projetos técnicos desafiadores.
+            </p>
+            <div className="flex items-center gap-2 text-paper-muted">
+              <Mail className="h-5 w-5 text-signal" />
+              <a href={`mailto:${CONTACT_EMAIL}`} className="hover:text-paper">
+                {CONTACT_EMAIL}
+              </a>
             </div>
           </div>
-        </div>
-
+        </Panel>
+        </Reveal>
       </div>
     </div>
   );
