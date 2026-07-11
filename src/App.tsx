@@ -21,7 +21,7 @@ function App() {
         </section>
 
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-          <div ref={ref} className="relative ml-6 border-l-2 border-ink-line pl-10 sm:ml-10 sm:pl-14">
+          <div ref={ref} className="relative ml-3 border-l-2 border-ink-line pl-6 sm:ml-10 sm:pl-14">
             <div
               className="absolute left-0 top-0 w-0.5 bg-gradient-to-b from-signal to-port transition-[height] duration-150 ease-out"
               style={{ height: `${progress * 100}%` }}

@@ -23,7 +23,7 @@ export default function Reveal({ children, delay = 0, eager = false, className =
   return (
     <div
       ref={eager ? undefined : observed.ref}
-      className={`transition-all duration-700 [transition-timing-function:cubic-bezier(0.16,1,0.3,1)] ${
+      className={`min-w-0 transition-all duration-700 [transition-timing-function:cubic-bezier(0.16,1,0.3,1)] ${
         visible ? 'translate-y-0 scale-100 opacity-100' : 'translate-y-4 scale-[0.98] opacity-0'
       } ${className}`}
       style={{ transitionDelay: `${delay}ms` }}

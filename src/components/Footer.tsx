@@ -11,23 +11,26 @@ const Footer = () => {
               href="https://github.com/leocastrob"
               target="_blank"
               rel="noopener noreferrer"
+              aria-label="GitHub"
               className="text-paper-muted transition-colors hover:text-paper"
             >
-              <Github size={24} />
+              <Github size={24} aria-hidden="true" />
             </a>
             <a
               href="https://www.linkedin.com/in/leonardo-b-castro/"
               target="_blank"
               rel="noopener noreferrer"
+              aria-label="LinkedIn"
               className="text-paper-muted transition-colors hover:text-paper"
             >
-              <Linkedin size={24} />
+              <Linkedin size={24} aria-hidden="true" />
             </a>
             <a
               href={`mailto:${CONTACT_EMAIL}`}
+              aria-label="Enviar e-mail"
               className="text-paper-muted transition-colors hover:text-paper"
             >
-              <Mail size={24} />
+              <Mail size={24} aria-hidden="true" />
             </a>
           </div>
           <p className="font-mono text-xs text-paper-muted">

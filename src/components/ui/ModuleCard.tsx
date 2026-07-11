@@ -21,7 +21,7 @@ export default function ModuleCard({ project }: ModuleCardProps) {
   return (
     <article className="relative rounded-sm border border-ink-line bg-ink-raised p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-port/50 sm:p-8">
       <span
-        className="absolute -left-[41px] top-9 h-2.5 w-2.5 rounded-full border-2 border-port bg-ink"
+        className="absolute -left-[30px] top-9 h-2.5 w-2.5 rounded-full border-2 border-port bg-ink sm:-left-[62px]"
         aria-hidden="true"
       />
       <div className="mb-1 flex flex-wrap items-center gap-2 font-mono text-xs uppercase tracking-[0.15em] text-port-strong">
@@ -38,27 +38,31 @@ export default function ModuleCard({ project }: ModuleCardProps) {
       <p className="mt-2 max-w-2xl text-paper-muted">{project.tagline}</p>
 
       <div className="mt-6 grid gap-6 sm:grid-cols-2">
-        <Field label="Desafio técnico">
-          <p className="text-sm leading-relaxed text-paper/90">{project.challenge}</p>
-        </Field>
-        <Field label="Arquitetura">
-          <ul className="space-y-1.5 text-sm leading-relaxed text-paper/90">
-            {project.architecture.map((line) => (
-              <li key={line} className="flex gap-2">
-                <span className="text-signal">›</span>
-                <span>{line}</span>
-              </li>
-            ))}
-          </ul>
-        </Field>
-        <Field label="Meu papel">
-          <p className="text-sm leading-relaxed text-paper/90">{project.role}</p>
-        </Field>
-        {project.result && (
-          <Field label="Resultado">
-            <p className="text-sm leading-relaxed text-paper/90">{project.result}</p>
+        <div className="space-y-6">
+          <Field label="Desafio técnico">
+            <p className="text-sm leading-relaxed text-paper/90">{project.challenge}</p>
           </Field>
-        )}
+          <Field label="Meu papel">
+            <p className="text-sm leading-relaxed text-paper/90">{project.role}</p>
+          </Field>
+        </div>
+        <div className="space-y-6">
+          <Field label="Arquitetura">
+            <ul className="space-y-1.5 text-sm leading-relaxed text-paper/90">
+              {project.architecture.map((line) => (
+                <li key={line} className="flex gap-2">
+                  <span className="text-signal">›</span>
+                  <span>{line}</span>
+                </li>
+              ))}
+            </ul>
+          </Field>
+          {project.result && (
+            <Field label="Resultado">
+              <p className="text-sm leading-relaxed text-paper/90">{project.result}</p>
+            </Field>
+          )}
+        </div>
       </div>
 
       {project.stack.length > 0 && (

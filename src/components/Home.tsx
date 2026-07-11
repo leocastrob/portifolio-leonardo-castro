@@ -55,11 +55,15 @@ const Home = () => {
 
           <Reveal eager delay={300}>
             <div className="mt-10 flex flex-col gap-4 sm:flex-row">
-              <Button onClick={() => scrollTo('projetos')}>
+              <Button onClick={() => scrollTo('projetos')} className="w-full justify-center sm:w-auto">
                 Ver projetos
                 <ArrowDown className="h-4 w-4 transition-transform duration-200 group-hover:translate-y-0.5" />
               </Button>
-              <Button variant="secondary" onClick={() => scrollTo('contato')}>
+              <Button
+                variant="secondary"
+                onClick={() => scrollTo('contato')}
+                className="w-full justify-center sm:w-auto"
+              >
                 Falar comigo
               </Button>
             </div>

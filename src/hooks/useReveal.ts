@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 
-export function useReveal<T extends HTMLElement>(threshold = 0.15) {
+// Threshold baixo: em cards altos (2-3 telas no mobile), um valor proporcional
+// à altura do elemento dispara tarde demais e deixa conteúdo visível esmaecido.
+export function useReveal<T extends HTMLElement>(threshold = 0.05) {
   const ref = useRef<T | null>(null);
   const [visible, setVisible] = useState(false);
 

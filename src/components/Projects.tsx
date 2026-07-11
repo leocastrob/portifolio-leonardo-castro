@@ -26,13 +26,15 @@ const Projects = () => {
       <div className="mt-14 border-t border-ink-line pt-8">
         <button
           onClick={() => setShowEarly(!showEarly)}
-          className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.15em] text-paper-muted hover:text-paper"
+          className="flex min-h-[44px] items-center gap-2 font-mono text-xs uppercase tracking-[0.15em] text-paper-muted hover:text-paper"
           aria-expanded={showEarly}
         >
           <ChevronDown
-            className={`h-4 w-4 transition-transform ${showEarly ? 'rotate-180' : ''}`}
+            className={`h-4 w-4 shrink-0 transition-transform ${showEarly ? 'rotate-180' : ''}`}
           />
-          Primeiros projetos — ponto de partida, não destaque
+          <span className="text-left">
+            Primeiros projetos<span className="hidden sm:inline"> — ponto de partida, não destaque</span>
+          </span>
         </button>
 
         {showEarly && (

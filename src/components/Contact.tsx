@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Mail, MessageSquare, Send, User } from 'lucide-react';
+import { Mail, MessageSquare, Send, User, Github, Linkedin } from 'lucide-react';
 import SectionEyebrow from './ui/SectionEyebrow';
 import Button from './ui/Button';
 import Panel from './ui/Panel';
@@ -110,12 +110,14 @@ const Contact = () => {
               )}
             </Button>
 
-            {status === 'success' && (
-              <p className="text-center text-port-strong">Mensagem enviada com sucesso!</p>
-            )}
-            {status === 'error' && (
-              <p className="text-center text-red-400">Ocorreu um erro, tente novamente.</p>
-            )}
+            <div aria-live="polite" role="status">
+              {status === 'success' && (
+                <p className="text-center text-port-strong">Mensagem enviada com sucesso!</p>
+              )}
+              {status === 'error' && (
+                <p className="text-center text-red-400">Ocorreu um erro, tente novamente.</p>
+              )}
+            </div>
           </form>
         </Panel>
         </Reveal>
@@ -129,9 +131,31 @@ const Contact = () => {
               sobre arquitetura, integração de sistemas ou projetos técnicos desafiadores.
             </p>
             <div className="flex items-center gap-2 text-paper-muted">
-              <Mail className="h-5 w-5 text-signal" />
-              <a href={`mailto:${CONTACT_EMAIL}`} className="hover:text-paper">
+              <Mail className="h-5 w-5 shrink-0 text-signal" />
+              <a href={`mailto:${CONTACT_EMAIL}`} className="min-w-0 break-all hover:text-paper">
                 {CONTACT_EMAIL}
+              </a>
+            </div>
+            <div className="flex items-center gap-2 text-paper-muted">
+              <Github className="h-5 w-5 shrink-0 text-signal" />
+              <a
+                href="https://github.com/leocastrob"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-paper"
+              >
+                github.com/leocastrob
+              </a>
+            </div>
+            <div className="flex items-center gap-2 text-paper-muted">
+              <Linkedin className="h-5 w-5 shrink-0 text-signal" />
+              <a
+                href="https://www.linkedin.com/in/leonardo-b-castro/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-paper"
+              >
+                linkedin.com/in/leonardo-b-castro
               </a>
             </div>
           </div>

@@ -51,7 +51,7 @@ export const featuredProjects: FeaturedProject[] = [
     result: 'Migração concluída e documentada internamente, com o painel em produção.',
     stack: ['Vue.js', 'TypeScript', 'Pinia'],
     links: {
-      note: 'Projeto profissional — código proprietário, posso detalhar a arquitetura em entrevista.',
+      note: 'Código proprietário.',
     },
   },
   {
@@ -95,7 +95,7 @@ export const featuredProjects: FeaturedProject[] = [
     role: 'Contribuo em conjunto com a equipe na migração de telas para o novo design system e em correções de fluxo de eventos e monitoramento.',
     stack: ['Vue.js', 'JavaScript'],
     links: {
-      note: 'Projeto profissional em andamento — código proprietário, posso detalhar em entrevista.',
+      note: 'Em andamento — código proprietário.',
     },
   },
   {
