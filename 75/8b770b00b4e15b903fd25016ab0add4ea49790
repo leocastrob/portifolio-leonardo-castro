@@ -1,0 +1,14 @@
+src/data/projects.ts
+  h_3f2a4ba9403dde 101
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "758b770b00b4e15b903fd25016ab0add4ea49790",
+  "prompts": {},
+  "humans": {
+    "h_3f2a4ba9403dde": {
+      "author": "leonardo.castro <leonardo.castro@compsis.com.br>"
+    }
+  }
+}
