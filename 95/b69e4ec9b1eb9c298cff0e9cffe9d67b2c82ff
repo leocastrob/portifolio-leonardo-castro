@@ -1,0 +1,14 @@
+README.md
+  h_3f2a4ba9403dde 1-52
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "95b69e4ec9b1eb9c298cff0e9cffe9d67b2c82ff",
+  "prompts": {},
+  "humans": {
+    "h_3f2a4ba9403dde": {
+      "author": "leonardo.castro <leonardo.castro@compsis.com.br>"
+    }
+  }
+}
