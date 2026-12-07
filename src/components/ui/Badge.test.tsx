@@ -9,7 +9,7 @@ describe('Badge', () => {
   });
 
   it('applies the port variant styling', () => {
-    render(<Badge variant="port">PHP</Badge>);
-    expect(screen.getByText('PHP')).toHaveClass('text-port-strong');
+    render(<Badge variant="port">Node.js</Badge>);
+    expect(screen.getByText('Node.js')).toHaveClass('text-port-strong');
   });
 });
