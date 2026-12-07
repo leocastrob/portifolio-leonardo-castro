@@ -98,10 +98,7 @@ export const featuredProjects: FeaturedProject[] = [
       'Cloudflare Tunnel',
     ],
     links: {
-      repo: 'https://github.com/leocastrob/gestor-financeiro-web',
-      extra: [
-        { label: 'Repositório da API', href: 'https://github.com/leocastrob/gestor-financeiro-api' },
-      ],
+      note: 'Projeto pessoal em operação 24/7 — repositório privado por segurança da infraestrutura; arquitetura e demonstração disponíveis sob consulta.',
     },
   },
   {
