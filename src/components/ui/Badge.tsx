@@ -1,3 +1,5 @@
+import { motion } from 'framer-motion';
+
 interface BadgeProps {
   children: string;
   variant?: 'default' | 'port';
@@ -10,10 +12,13 @@ export default function Badge({ children, variant = 'default' }: BadgeProps) {
       : 'border-ink-line text-paper-muted bg-ink-raised';
 
   return (
-    <span
-      className={`inline-flex items-center rounded-sm border px-2.5 py-1 font-mono text-xs tracking-wide ${variantClasses}`}
+    <motion.span
+      whileHover={{ scale: 1.05 }}
+      whileTap={{ scale: 0.96 }}
+      transition={{ duration: 0.16 }}
+      className={`inline-flex cursor-default items-center rounded-sm border px-2.5 py-1 font-mono text-xs tracking-wide transition-colors ${variantClasses}`}
     >
       {children}
-    </span>
+    </motion.span>
   );
 }

@@ -1,11 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { Menu, X, Github, Linkedin } from 'lucide-react';
 import { useScrolled } from '../hooks/useScrolled';
 import { useActiveSection } from '../hooks/useActiveSection';
+import { MOTION_EASE } from '../lib/motion';
 
 const menuItems = [
   { href: '#home', id: 'home', label: 'Início' },
   { href: '#projetos', id: 'projetos', label: 'Projetos' },
+  { href: '#experiencia', id: 'experiencia', label: 'Experiência' },
   { href: '#sobre', id: 'sobre', label: 'Sobre' },
   { href: '#contato', id: 'contato', label: 'Contato' },
 ];
@@ -36,49 +39,66 @@ const NavBar = () => {
   }, [isOpen]);
 
   return (
-    <nav
-      className={`fixed z-50 w-full backdrop-blur-sm transition-[background-color,box-shadow,border-color] duration-300 ${
-        scrolled
-          ? 'border-b border-ink-line bg-ink/95 shadow-lg shadow-black/20'
-          : 'border-b border-transparent bg-ink/40'
-      }`}
-    >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex h-16 items-center justify-between">
-          <span className="font-display text-lg font-bold text-paper">
+    <header className="pointer-events-none fixed inset-x-0 top-3 z-50 px-3 sm:top-4 sm:px-6">
+      <nav
+        aria-label="Navegação principal"
+        className={`pointer-events-auto mx-auto max-w-4xl rounded-full border backdrop-blur-md transition-[background-color,border-color,box-shadow] duration-300 ${
+          scrolled
+            ? 'border-ink-line/90 bg-ink/80 shadow-xl shadow-black/35'
+            : 'border-ink-line/60 bg-ink/60 shadow-lg shadow-black/20'
+        }`}
+      >
+        <div className="flex h-13 items-center justify-between px-4 py-2 sm:px-5">
+          <a
+            href="#home"
+            className="font-display text-base font-bold tracking-tight text-paper sm:text-lg"
+          >
             Leonardo <span className="text-signal">Castro</span>
-          </span>
+          </a>
 
-          <div className="hidden items-center gap-4 md:flex">
-            <div className="flex items-baseline space-x-4">
-              {menuItems.map((item) => (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  aria-current={active === item.id ? 'true' : undefined}
-                  className={`relative rounded-sm px-3 py-2 font-body text-sm font-medium transition-colors after:absolute after:bottom-1 after:left-3 after:right-3 after:h-px after:origin-left after:bg-signal after:transition-transform after:duration-300 hover:text-paper hover:after:scale-x-100 ${
-                    active === item.id
-                      ? 'text-paper after:scale-x-100'
-                      : 'text-paper-muted after:scale-x-0'
-                  }`}
-                >
-                  {item.label}
-                </a>
-              ))}
+          <div className="hidden items-center gap-3 md:flex">
+            <div className="flex items-center gap-1">
+              {menuItems.map((item) => {
+                const isActive = active === item.id;
+                return (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    aria-current={isActive ? 'page' : undefined}
+                    className={`relative rounded-full px-3.5 py-1.5 font-body text-sm font-medium transition-colors duration-200 ${
+                      isActive ? 'text-paper' : 'text-paper-muted hover:text-paper'
+                    }`}
+                  >
+                    {isActive && (
+                      <motion.span
+                        layoutId="activeNav"
+                        transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                        className="absolute inset-0 -z-10 rounded-full border border-signal/35 bg-signal/15 shadow-sm shadow-signal/10"
+                        aria-hidden="true"
+                      />
+                    )}
+                    {item.label}
+                  </a>
+                );
+              })}
             </div>
+
             <span className="h-4 w-px bg-ink-line" aria-hidden="true" />
+
             <div className="flex items-center gap-1">
               {socialLinks.map(({ href, label, icon: Icon }) => (
-                <a
+                <motion.a
                   key={href}
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={label}
-                  className="rounded-sm p-2 text-paper-muted transition-colors hover:text-paper"
+                  whileHover={{ scale: 1.08 }}
+                  whileTap={{ scale: 0.94 }}
+                  className="rounded-full p-2 text-paper-muted transition-colors hover:bg-ink-raised/80 hover:text-paper"
                 >
-                  <Icon size={18} aria-hidden="true" />
-                </a>
+                  <Icon size={17} aria-hidden="true" />
+                </motion.a>
               ))}
             </div>
           </div>
@@ -86,54 +106,69 @@ const NavBar = () => {
           <div className="md:hidden">
             <button
               ref={toggleRef}
-              onClick={() => setIsOpen(!isOpen)}
+              onClick={() => setIsOpen((prev) => !prev)}
               aria-label={isOpen ? 'Fechar menu' : 'Abrir menu'}
               aria-expanded={isOpen}
               aria-controls="mobile-menu"
-              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-sm p-2.5 text-paper-muted hover:bg-ink-raised hover:text-paper"
+              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full text-paper-muted transition-colors hover:bg-ink-raised/80 hover:text-paper"
             >
-              {isOpen ? <X size={24} /> : <Menu size={24} />}
+              {isOpen ? <X size={22} /> : <Menu size={22} />}
             </button>
           </div>
         </div>
-      </div>
+      </nav>
 
-      <div
-        id="mobile-menu"
-        className={`grid border-b border-ink-line bg-ink md:hidden transition-[grid-template-rows,opacity] duration-300 ease-out ${
-          isOpen ? 'visible grid-rows-[1fr] opacity-100' : 'invisible grid-rows-[0fr] opacity-0 border-transparent'
-        }`}
-      >
-        <div className="overflow-hidden">
-          <div className="space-y-1 px-2 pb-3 pt-2 sm:px-3">
-            {menuItems.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                className="flex min-h-[44px] items-center rounded-sm px-3 py-2 font-body text-base font-medium text-paper-muted hover:text-paper"
-                onClick={() => setIsOpen(false)}
-              >
-                {item.label}
-              </a>
-            ))}
-            <div className="flex gap-2 px-3 pb-1 pt-2">
-              {socialLinks.map(({ href, label, icon: Icon }) => (
-                <a
-                  key={href}
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={label}
-                  className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-sm text-paper-muted hover:text-paper"
-                >
-                  <Icon size={20} aria-hidden="true" />
-                </a>
-              ))}
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            id="mobile-menu"
+            initial={{ opacity: 0, y: -8, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -8, scale: 0.98 }}
+            transition={{ duration: 0.22, ease: MOTION_EASE }}
+            className="pointer-events-auto mx-auto mt-2 max-w-4xl overflow-hidden rounded-2xl border border-ink-line/80 bg-ink/90 p-3 shadow-2xl shadow-black/40 backdrop-blur-md md:hidden"
+          >
+            <div className="space-y-1">
+              {menuItems.map((item) => {
+                const isActive = active === item.id;
+                return (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    aria-current={isActive ? 'page' : undefined}
+                    onClick={() => setIsOpen(false)}
+                    className={`relative flex min-h-[44px] items-center justify-between rounded-xl px-3.5 py-2 font-body text-base font-medium transition-colors ${
+                      isActive
+                        ? 'border border-signal/35 bg-signal/15 text-paper'
+                        : 'text-paper-muted hover:bg-ink-raised/60 hover:text-paper'
+                    }`}
+                  >
+                    <span>{item.label}</span>
+                    {isActive && (
+                      <span className="h-1.5 w-1.5 rounded-full bg-signal" aria-hidden="true" />
+                    )}
+                  </a>
+                );
+              })}
+              <div className="flex items-center gap-2 border-t border-ink-line/60 px-2 pt-2">
+                {socialLinks.map(({ href, label, icon: Icon }) => (
+                  <a
+                    key={href}
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={label}
+                    className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full text-paper-muted transition-colors hover:bg-ink-raised/80 hover:text-paper"
+                  >
+                    <Icon size={20} aria-hidden="true" />
+                  </a>
+                ))}
+              </div>
             </div>
-          </div>
-        </div>
-      </div>
-    </nav>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </header>
   );
 };
 

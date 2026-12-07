@@ -72,6 +72,7 @@ html {
 
 body {
   @apply bg-ink text-paper font-body;
+  overflow-x: clip;
 }
 
 ::selection {
@@ -82,6 +83,25 @@ a:focus-visible,
 button:focus-visible {
   outline: 2px solid theme('colors.signal.DEFAULT');
   outline-offset: 2px;
+}
+
+@keyframes laptop-screen-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, -50%, 0);
+  }
+}
+
+.laptop-marquee-track {
+  animation: laptop-screen-scroll 20s linear infinite;
+  will-change: transform;
+}
+
+.laptop-screen-viewport:hover .laptop-marquee-track,
+.laptop-screen-viewport:focus-within .laptop-marquee-track {
+  animation-play-state: paused;
 }
 
 @media (prefers-reduced-motion: reduce) {

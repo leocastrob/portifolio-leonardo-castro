@@ -1,5 +1,6 @@
-import { useEffect, useState, type ReactNode } from 'react';
-import { useReveal } from '../../hooks/useReveal';
+import type { ReactNode } from 'react';
+import { motion } from 'framer-motion';
+import { MOTION_EASE } from '../../lib/motion';
 
 interface RevealProps {
   children: ReactNode;
@@ -9,26 +10,30 @@ interface RevealProps {
 }
 
 export default function Reveal({ children, delay = 0, eager = false, className = '' }: RevealProps) {
-  const observed = useReveal<HTMLDivElement>();
-  const [mounted, setMounted] = useState(false);
+  const delaySec = delay / 1000;
 
-  useEffect(() => {
-    if (!eager) return;
-    const id = requestAnimationFrame(() => setMounted(true));
-    return () => cancelAnimationFrame(id);
-  }, [eager]);
-
-  const visible = eager ? mounted : observed.visible;
+  if (eager) {
+    return (
+      <motion.div
+        initial={{ opacity: 0, y: 18 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.55, delay: delaySec, ease: MOTION_EASE }}
+        className={`min-w-0 ${className}`}
+      >
+        {children}
+      </motion.div>
+    );
+  }
 
   return (
-    <div
-      ref={eager ? undefined : observed.ref}
-      className={`min-w-0 transition-all duration-700 [transition-timing-function:cubic-bezier(0.16,1,0.3,1)] ${
-        visible ? 'translate-y-0 scale-100 opacity-100' : 'translate-y-4 scale-[0.98] opacity-0'
-      } ${className}`}
-      style={{ transitionDelay: `${delay}ms` }}
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.55, delay: delaySec, ease: MOTION_EASE }}
+      className={`min-w-0 ${className}`}
     >
       {children}
-    </div>
+    </motion.div>
   );
 }
