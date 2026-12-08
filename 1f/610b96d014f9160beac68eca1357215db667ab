@@ -1,0 +1,30 @@
+src/components/Experience.test.tsx
+  h_3f2a4ba9403dde 1-77
+src/components/Experience.tsx
+  h_3f2a4ba9403dde 121-122,144,148,150,198-230,258
+src/components/Projects.test.tsx
+  h_3f2a4ba9403dde 1-75
+src/components/Projects.tsx
+  h_3f2a4ba9403dde 41,43-49,53
+src/components/ui/Reveal.test.tsx
+  h_3f2a4ba9403dde 1-50
+src/components/ui/Reveal.tsx
+  h_3f2a4ba9403dde 32
+src/components/ui/SectionEyebrow.tsx
+  h_3f2a4ba9403dde 32
+src/hooks/useActiveSection.test.tsx
+  h_3f2a4ba9403dde 1-87
+src/hooks/useActiveSection.ts
+  h_3f2a4ba9403dde 9-18,23,29-32,34,39
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "1f610b96d014f9160beac68eca1357215db667ab",
+  "prompts": {},
+  "humans": {
+    "h_3f2a4ba9403dde": {
+      "author": "leonardo.castro <leonardo.castro@compsis.com.br>"
+    }
+  }
+}
