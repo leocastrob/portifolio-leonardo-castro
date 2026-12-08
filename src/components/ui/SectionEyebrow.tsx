@@ -29,7 +29,7 @@ export default function SectionEyebrow({ index, label, heading }: SectionEyebrow
         <motion.h2
           initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
+          viewport={{ once: true, amount: 'some' }}
           transition={{ duration: 0.5, ease: MOTION_EASE }}
           className="mt-2.5 font-display text-2xl font-bold tracking-tight text-paper sm:text-3xl"
         >

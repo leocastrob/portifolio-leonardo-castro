@@ -38,19 +38,19 @@ const Projects = () => {
         <SectionEyebrow index="01" label="Projetos em destaque" />
       </Reveal>
 
-      <motion.div
-        variants={containerVariants}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, amount: 0.15 }}
-        className="space-y-8"
-      >
+      <div className="space-y-8">
         {featuredProjects.map((project) => (
-          <motion.div key={project.id} variants={cardVariants}>
+          <motion.div
+            key={project.id}
+            variants={cardVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 'some' }}
+          >
             <ModuleCard project={project} />
           </motion.div>
         ))}
-      </motion.div>
+      </div>
 
       <div className="mt-14 border-t border-ink-line pt-8">
         <motion.button

@@ -118,8 +118,8 @@ function ExperienceStepCard({
 }) {
   const localRef = useRef<HTMLDivElement | null>(null);
   const inView = useInView(localRef, {
-    amount: 0.45,
-    margin: '-25% 0px -25% 0px',
+    amount: 'some',
+    margin: '-40% 0px -40% 0px',
   });
 
   useEffect(() => {
@@ -141,13 +141,13 @@ function ExperienceStepCard({
       ref={attachRef}
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
+      viewport={{ once: true, amount: 'some' }}
       transition={{ duration: 0.55, ease: MOTION_EASE }}
       className="relative scroll-mt-28"
     >
-      {/* Mobile timeline marker */}
+      {/* Mobile/tablet timeline marker */}
       <span
-        className={`absolute -left-[30px] top-6 h-2.5 w-2.5 rounded-full border-2 transition-colors duration-300 lg:hidden ${
+        className={`absolute -left-[30px] top-6 h-2.5 w-2.5 rounded-full border-2 transition-colors duration-300 sm:-left-[62px] lg:hidden ${
           isActive ? 'border-signal bg-signal' : 'border-port bg-ink'
         }`}
         aria-hidden="true"
@@ -195,6 +195,39 @@ function ExperienceStepCard({
           </div>
         </div>
 
+        <div className="mt-5 space-y-2.5 border-t border-ink-line/80 pt-4 lg:hidden">
+          <div className="font-mono text-[0.68rem] uppercase tracking-[0.15em] text-paper-muted">
+            Foco da atuação
+          </div>
+          {item.focusMetrics.map((metric) => (
+            <div key={metric.label} className="space-y-1">
+              <div className="flex items-center justify-between font-mono text-[11px]">
+                <span className="text-paper/85">{metric.label}</span>
+                <span
+                  className={
+                    metric.accent === 'signal' ? 'text-signal' : 'text-port-strong'
+                  }
+                >
+                  {metric.value}%
+                </span>
+              </div>
+              <div className="h-1.5 w-full overflow-hidden rounded-full bg-ink">
+                <motion.div
+                  initial={{ scaleX: 0 }}
+                  whileInView={{ scaleX: metric.value / 100 }}
+                  viewport={{ once: true, amount: 'some' }}
+                  transition={{ duration: 0.5, ease: MOTION_EASE }}
+                  className={`h-full origin-left rounded-full ${
+                    metric.accent === 'signal'
+                      ? 'bg-gradient-to-r from-signal to-signal-strong'
+                      : 'bg-gradient-to-r from-port to-port-strong'
+                  }`}
+                />
+              </div>
+            </div>
+          ))}
+        </div>
+
         <div className="mt-5 flex flex-wrap gap-1.5 lg:hidden">
           {item.stack.map((tech) => (
             <Badge key={tech} variant="port">
@@ -222,7 +255,7 @@ const Experience = () => {
       <motion.div
         initial={{ opacity: 0, y: 18 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.2 }}
+        viewport={{ once: true, amount: 'some' }}
         transition={{ duration: 0.55, ease: MOTION_EASE }}
       >
         <SectionEyebrow
